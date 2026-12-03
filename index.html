@@ -47,7 +47,7 @@
               <a class="button button-primary" href="#overview">Explore the project</a>
               <a class="quiet-link" href="#status">See what works today</a>
             </div>
-            <p class="development-note"><span class="status-dot" aria-hidden="true"></span> Early development <span aria-hidden="true">/</span> Offline validation first</p>
+            <p class="development-note"><span class="status-dot" aria-hidden="true"></span> Engineering alpha <span aria-hidden="true">/</span> Studio &amp; core qualification</p>
           </div>
 
           <figure class="hero-topology">
@@ -93,14 +93,18 @@
       <section class="status-section section shell" id="status" aria-labelledby="status-title">
         <div class="status-copy">
           <p class="section-label">Where we are</p>
-          <h2 id="status-title">A small core.<br>A deliberate start.</h2>
-          <p class="body-large">The current Rust CLI validates topology files offline. It checks the definition and configured resource policies before runtime execution enters the picture.</p>
+          <h2 id="status-title">From definition<br>to first guests.</h2>
+          <p class="body-large">Netoryx Studio now provides a browser-based topology editor with the shared Rust validator. The core has progressed through real Linux KVM guest, disk and network experiments, and local authentication components.</p>
           <ul class="current-capabilities">
             <li><span aria-hidden="true">✓</span> Versioned JSON topology</li>
             <li><span aria-hidden="true">✓</span> Node, interface and link validation</li>
             <li><span aria-hidden="true">✓</span> Machine-readable validation results</li>
+            <li><span aria-hidden="true">✓</span> Browser editor in English, French and German</li>
+            <li><span aria-hidden="true">✓</span> Linux KVM and independent QCOW2 disk persistence tested</li>
+            <li><span aria-hidden="true">✓</span> IPv4/IPv6 peer connectivity and cross-lab ICMP checks passed</li>
+            <li><span aria-hidden="true">✓</span> Local administrator bootstrap, scoped RBAC and session lifecycle integrated</li>
           </ul>
-          <p class="scope-note">Runtime orchestration, browser editing and guest consoles are planned. The current validator does not start machines or check host capacity.</p>
+          <p class="scope-note">Development evidence is not a released runtime. The static Studio editor cannot start guests or open consoles; actual host isolation, HTTPS service and runtime orchestration still require integration and qualification. See the dated evidence below.</p>
         </div>
         <figure class="terminal">
           <div class="terminal-heading"><span class="terminal-label"><span aria-hidden="true">&gt;_</span> OFFLINE VALIDATOR</span><span class="terminal-language">RUST</span></div>
@@ -119,13 +123,35 @@
         </figure>
       </section>
 
+      <section class="section shell" id="development-log" aria-labelledby="development-log-title">
+        <p class="section-label">Development log · <time datetime="2026-12-03">3 December 2026</time></p>
+        <div class="section-heading-grid">
+          <h2 id="development-log-title">Proof before promises.</h2>
+          <p class="section-introduction">Recent integrated milestones, with the boundaries of each test. These are engineering results, not a feature-complete product release.</p>
+        </div>
+        <div class="principles">
+          <article class="principle">
+            <h3>Virtualization &amp; disks</h3>
+            <p>Two simultaneous Linux KVM guests communicated over IPv4 and IPv6 and retained independent QCOW2 writes. The development fixture passed on Debian 13 WSL. <a href="https://github.com/samhan-io/netoryx/pull/50">Evidence: PR 50</a> (access required).</p>
+          </article>
+          <article class="principle">
+            <h3>Network boundaries</h3>
+            <p>Four concurrent guests on two bridges passed cross-lab ICMP checks. A separate disposable-namespace nftables experiment passed on supported hosted Linux. The WSL kernel lacked the native bridge family; real libvirt/TAP host integration remains unqualified. <a href="https://github.com/samhan-io/netoryx/pull/54">PR 54</a> · <a href="https://github.com/samhan-io/netoryx/pull/55">PR 55</a> (access required).</p>
+          </article>
+          <article class="principle">
+            <h3>Authentication core</h3>
+            <p>Scoped roles, Argon2id administrator bootstrap, local CLI, password verification, admission limits and session issuance/renewal/revocation are integrated. No public login service or runtime execution is enabled. <a href="https://github.com/samhan-io/netoryx/pull/59">Evidence: PR 59</a> (access required).</p>
+          </article>
+        </div>
+      </section>
+
       <section class="comparison section shell" id="comparison" aria-labelledby="comparison-title">
         <p class="section-label">Capability comparison</p>
         <div class="section-heading-grid comparison-heading">
           <h2 id="comparison-title">Compare the capabilities.</h2>
           <p class="section-introduction">A feature-by-feature view of Netoryx, PNETLab and the current EVE-NG editions. Netoryx entries distinguish implemented features from planned work.</p>
         </div>
-        <p class="comparison-date">Last verified <time datetime="2026-12-02">2 December 2026</time></p>
+        <p class="comparison-date">Netoryx status updated <time datetime="2026-12-03">3 December 2026</time> · Competitor documentation reviewed <time datetime="2026-12-02">2 December 2026</time></p>
         <p class="comparison-scroll-hint" id="comparison-scroll-hint">On smaller screens, scroll horizontally to see every edition.</p>
         <div class="comparison-scroll" role="region" aria-label="Network lab capability comparison" aria-describedby="comparison-scroll-hint" tabindex="0">
           <table class="comparison-table">
@@ -133,16 +159,16 @@
             <colgroup><col class="feature-column"><col><col><col><col><col></colgroup>
             <thead><tr><th scope="col">Feature</th><th scope="col">Netoryx<span class="column-note">Early development</span></th><th scope="col">PNETLab</th><th scope="col">EVE-NG<span class="column-note">Freemium</span></th><th scope="col">EVE-NG<span class="column-note">Base</span></th><th scope="col">EVE-NG<span class="column-note">RBL</span></th></tr></thead>
             <tbody id="comparison-rows">
-              <tr><th scope="row">Browser topology editor</th><td>Planned. <span class="source-references"><a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>Browser-based editing. <span class="source-references"><a href="#comparison-source-3" aria-label="Source 3">[3]</a></span></td><td>Visual editor. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a></span></td><td>Visual editor. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a></span></td><td>Visual editor. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a></span></td></tr>
-              <tr><th scope="row">QEMU guests</th><td>Planned: QEMU/KVM via libvirt. <span class="source-references"><a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>QEMU; hardware virtualization required. <span class="source-references"><a href="#comparison-source-4" aria-label="Source 4">[4]</a></span></td><td>QEMU/KVM. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a> <a href="#comparison-source-16" aria-label="Source 16">[16]</a></span></td><td>QEMU/KVM. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a> <a href="#comparison-source-16" aria-label="Source 16">[16]</a></span></td><td>QEMU/KVM. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a> <a href="#comparison-source-16" aria-label="Source 16">[16]</a></span></td></tr>
+              <tr><th scope="row">Browser topology editor</th><td>Implemented: local editor, shared Rust/Wasm validation, EN/FR/DE. <span class="source-references"><a href="#comparison-source-21" aria-label="Source 21">[21]</a></span></td><td>Browser-based editing. <span class="source-references"><a href="#comparison-source-3" aria-label="Source 3">[3]</a></span></td><td>Visual editor. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a></span></td><td>Visual editor. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a></span></td><td>Visual editor. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a></span></td></tr>
+              <tr><th scope="row">QEMU guests</th><td>Linux KVM fixtures tested with libvirt; orchestration not connected. <span class="source-references"><a href="#comparison-source-22" aria-label="Source 22">[22]</a></span></td><td>QEMU; hardware virtualization required. <span class="source-references"><a href="#comparison-source-4" aria-label="Source 4">[4]</a></span></td><td>QEMU/KVM. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a> <a href="#comparison-source-16" aria-label="Source 16">[16]</a></span></td><td>QEMU/KVM. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a> <a href="#comparison-source-16" aria-label="Source 16">[16]</a></span></td><td>QEMU/KVM. <span class="source-references"><a href="#comparison-source-15" aria-label="Source 15">[15]</a> <a href="#comparison-source-16" aria-label="Source 16">[16]</a></span></td></tr>
               <tr><th scope="row">Container nodes</th><td>Not implemented. <span class="source-references"><a href="#comparison-source-1" aria-label="Source 1">[1]</a> <a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>Docker nodes. <span class="source-references"><a href="#comparison-source-5" aria-label="Source 5">[5]</a></span></td><td>Docker. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Docker. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Docker. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td></tr>
               <tr><th scope="row">Browser consoles</th><td>Planned: serial consoles. <span class="source-references"><a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>HTML browser consoles; native option. <span class="source-references"><a href="#comparison-source-6" aria-label="Source 6">[6]</a></span></td><td>HTML5 consoles. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>HTML5 consoles. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>HTML5 consoles. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td></tr>
               <tr><th scope="row">Connect running nodes</th><td>Not implemented. <span class="source-references"><a href="#comparison-source-1" aria-label="Source 1">[1]</a> <a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>Live interface connections documented. <span class="source-references"><a href="#comparison-source-7" aria-label="Source 7">[7]</a></span></td><td>Ethernet hot links. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Ethernet hot links. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Ethernet hot links. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td></tr>
               <tr><th scope="row">Shared lab collaboration</th><td>Not implemented; outside the first preview. <span class="source-references"><a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>Shared sessions with lab permissions. <span class="source-references"><a href="#comparison-source-8" aria-label="Source 8">[8]</a></span></td><td>Shared projects. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Shared projects. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Shared projects. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td></tr>
-              <tr><th scope="row">Concurrent users and roles</th><td>Planned: one local administrator. <span class="source-references"><a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>Custom roles; concurrency limit not verified. <span class="source-references"><a href="#comparison-source-3" aria-label="Source 3">[3]</a> <a href="#comparison-source-9" aria-label="Source 9">[9]</a></span></td><td>2 administrators. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>2 administrators. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Role-based licensed concurrency. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td></tr>
+              <tr><th scope="row">Concurrent users and roles</th><td>Local administrator, scoped RBAC and session lifecycle in core; concurrent remote users not qualified. <span class="source-references"><a href="#comparison-source-23" aria-label="Source 23">[23]</a></span></td><td>Custom roles; concurrency limit not verified. <span class="source-references"><a href="#comparison-source-3" aria-label="Source 3">[3]</a> <a href="#comparison-source-9" aria-label="Source 9">[9]</a></span></td><td>2 administrators. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>2 administrators. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Role-based licensed concurrency. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td></tr>
               <tr><th scope="row">Resource controls</th><td>Implemented: offline policy checks. Host admission planned. <span class="source-references"><a href="#comparison-source-1" aria-label="Source 1">[1]</a> <a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>Per-user CPU, RAM and disk limits. <span class="source-references"><a href="#comparison-source-10" aria-label="Source 10">[10]</a></span></td><td>Per-user CPU/RAM quotas. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Per-user CPU/RAM quotas. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>Per-user CPU/RAM quotas. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td></tr>
               <tr><th scope="row">Published node limits</th><td>No runtime capacity established. <span class="source-references"><a href="#comparison-source-1" aria-label="Source 1">[1]</a></span></td><td>No fixed per-lab cap advertised; host and policy limits apply. <span class="source-references"><a href="#comparison-source-7" aria-label="Source 7">[7]</a> <a href="#comparison-source-11" aria-label="Source 11">[11]</a></span></td><td>7 running nodes per instance; VPCS excluded. See scope note. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a> <a href="#comparison-source-20" aria-label="Source 20">[20]</a></span></td><td>1,024 nodes per lab. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>1,024 nodes per lab. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td></tr>
-              <tr><th scope="row">Lab transfer</th><td>Versioned JSON validation only; EVE/PNET import not implemented. <span class="source-references"><a href="#comparison-source-1" aria-label="Source 1">[1]</a></span></td><td>Lab import/export; startup-configuration transfer. <span class="source-references"><a href="#comparison-source-9" aria-label="Source 9">[9]</a> <a href="#comparison-source-12" aria-label="Source 12">[12]</a></span></td><td>EVE lab ZIP files. <span class="source-references"><a href="#comparison-source-17" aria-label="Source 17">[17]</a></span></td><td>EVE lab ZIP files. <span class="source-references"><a href="#comparison-source-17" aria-label="Source 17">[17]</a></span></td><td>EVE lab ZIP files. <span class="source-references"><a href="#comparison-source-17" aria-label="Source 17">[17]</a></span></td></tr>
+              <tr><th scope="row">Lab transfer</th><td>Local topology JSON import/export; EVE/PNET import not implemented. <span class="source-references"><a href="#comparison-source-21" aria-label="Source 21">[21]</a></span></td><td>Lab import/export; startup-configuration transfer. <span class="source-references"><a href="#comparison-source-9" aria-label="Source 9">[9]</a> <a href="#comparison-source-12" aria-label="Source 12">[12]</a></span></td><td>EVE lab ZIP files. <span class="source-references"><a href="#comparison-source-17" aria-label="Source 17">[17]</a></span></td><td>EVE lab ZIP files. <span class="source-references"><a href="#comparison-source-17" aria-label="Source 17">[17]</a></span></td><td>EVE lab ZIP files. <span class="source-references"><a href="#comparison-source-17" aria-label="Source 17">[17]</a></span></td></tr>
               <tr><th scope="row">Multiple lab hosts</th><td>Not implemented; single-host target. <span class="source-references"><a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>Not verified in reviewed documentation. <span class="source-references"><a href="#comparison-source-7" aria-label="Source 7">[7]</a> <a href="#comparison-source-13" aria-label="Source 13">[13]</a></span></td><td>EVE Cluster. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>EVE Cluster. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td><td>EVE Cluster. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></td></tr>
               <tr><th scope="row">Deployment</th><td>Planned: fresh Linux, ISO, OVA, QCOW2. <span class="source-references"><a href="#comparison-source-2" aria-label="Source 2">[2]</a></span></td><td>VM appliance; bare-metal and Google Cloud guides. <span class="source-references"><a href="#comparison-source-4" aria-label="Source 4">[4]</a> <a href="#comparison-source-13" aria-label="Source 13">[13]</a></span></td><td>Self-hosted ISO. <span class="source-references"><a href="#comparison-source-18" aria-label="Source 18">[18]</a></span></td><td>Self-hosted ISO. <span class="source-references"><a href="#comparison-source-18" aria-label="Source 18">[18]</a></span></td><td>Self-hosted ISO. <span class="source-references"><a href="#comparison-source-18" aria-label="Source 18">[18]</a></span></td></tr>
             </tbody>
@@ -150,7 +176,7 @@
         </div>
         <div class="comparison-notes" id="comparison-notes">
           <h3>Sources and scope</h3>
-          <p>Competitor entries describe their publishers’ documentation, checked on 2 December 2026. They are not independent product, security or performance tests. “Not verified” means the reviewed sources did not establish the capability. Netoryx installers and appliance images are planned and have not been built.</p>
+          <p>Competitor entries describe their publishers’ documentation, checked on 2 December 2026. They are not independent product, security or performance tests. “Not verified” means the reviewed sources did not establish the capability. Netoryx installers and appliance images are planned and have not been built. The Netoryx column was updated on 3 December 2026; competitor entries are unchanged from the separate 2 December documentation review.</p>
           <p>EVE-NG Community reached end of life in June 2026; this table uses the current Freemium, Base and RBL editions. <span class="source-references"><a href="#comparison-source-19" aria-label="Source 19">[19]</a> <a href="#comparison-source-14" aria-label="Source 14">[14]</a></span></p>
           <p>Published node limits are not hardware-capacity estimates. EVE-NG also lists 63 Freemium nodes per lab without explaining its relationship to the seven-running-node instance limit; the latter is corroborated by the v7 release notes. PNETLab account limits vary across reviewed documentation, so no universal current cap is asserted. Lab transfer does not imply compatibility between these products. <span class="source-references"><a href="#comparison-source-14" aria-label="Source 14">[14]</a> <a href="#comparison-source-20" aria-label="Source 20">[20]</a> <a href="#comparison-source-3" aria-label="Source 3">[3]</a> <a href="#comparison-source-4" aria-label="Source 4">[4]</a></span></p>
           <ol class="comparison-sources">
@@ -174,6 +200,9 @@
             <li id="comparison-source-18">EVE-NG: <a href="https://www.eve-ng.net/index.php/download/">Current downloads</a>.</li>
             <li id="comparison-source-19">EVE-NG: <a href="https://www.eve-ng.net/index.php/community/">Community lifecycle notice</a>.</li>
             <li id="comparison-source-20">EVE-NG: <a href="https://www.eve-ng.net/index.php/documentation/release-notes/">Release notes</a>.</li>
+            <li id="comparison-source-21">Netoryx: <a href="https://github.com/samhan-io/netoryx/blob/main/web/README.md">Studio editor documentation (access required)</a>.</li>
+            <li id="comparison-source-22">Netoryx: <a href="https://github.com/samhan-io/netoryx/pull/50">Two-guest KVM connectivity and disk checks</a>; <a href="https://github.com/samhan-io/netoryx/pull/54">cross-lab ICMP qualification</a> (access required).</li>
+            <li id="comparison-source-23">Netoryx: <a href="https://github.com/samhan-io/netoryx/pull/52">RBAC persistence</a>; <a href="https://github.com/samhan-io/netoryx/pull/53">administrator bootstrap</a>; <a href="https://github.com/samhan-io/netoryx/pull/59">session lifecycle</a> (access required).</li>
           </ol>
         </div>
       </section>
@@ -184,19 +213,20 @@
           <h2 id="roadmap-title">One sound layer<br>at a time.</h2>
           <p class="body-large">Prove the foundations, then connect them. This is the intended sequence, with each step depending on the one before it.</p>
           <p class="roadmap-note">Development direction, without promised release dates.</p>
+          <p class="roadmap-note">Next target: a usable self-hosted alpha, not yet a release.</p>
         </div>
         <div class="roadmap-stages">
           <details class="stage" open>
-            <summary><span class="stage-number">01</span><span class="stage-title">Define &amp; validate<span class="stage-tag tag-current">Current work</span></span><span class="stage-toggle" aria-hidden="true"></span></summary>
-            <div class="stage-content"><p>A Rust domain model, a versioned topology format and an offline validator. Persistence contracts and architecture decisions establish the next boundaries.</p></div>
+            <summary><span class="stage-number">01</span><span class="stage-title">Define &amp; validate<span class="stage-tag tag-current">Implemented foundation</span></span><span class="stage-toggle" aria-hidden="true"></span></summary>
+            <div class="stage-content"><p>A Rust domain model, versioned topology format, offline validator and local browser editor. Local catalog persistence, scoped RBAC, administrator bootstrap and session lifecycle have been integrated into the core.</p></div>
           </details>
           <details class="stage">
-            <summary><span class="stage-number">02</span><span class="stage-title">Bring the lab to life<span class="stage-tag">Planned</span></span><span class="stage-toggle" aria-hidden="true"></span></summary>
-            <div class="stage-content"><p>A single-host preview for one local administrator: a local agent, durable operations, resource admission and the first QEMU/KVM runtime through libvirt. Recovery and ownership checks are part of that work.</p><p>Planned distribution: installation on fresh Linux, plus ISO, OVA and QCOW2 images. The installers and images have not been built.</p></div>
+            <summary><span class="stage-number">02</span><span class="stage-title">Bring the lab to life<span class="stage-tag tag-current">Qualifying</span></span><span class="stage-toggle" aria-hidden="true"></span></summary>
+            <div class="stage-content"><p>Linux guests, QCOW2 persistence, peer connectivity and cross-lab ICMP have passed development fixtures. Isolated nftables bridge input filtering has passed on a supported Linux runner, but actual libvirt host filtering and durable orchestration remain to qualify. The target is a single-host preview with resource admission and recovery.</p><p>Planned distribution: installation on fresh Linux, plus ISO, OVA and QCOW2 images. The installers and images have not been built.</p></div>
           </details>
           <details class="stage">
             <summary><span class="stage-number">03</span><span class="stage-title">Connect the experience<span class="stage-tag">Planned</span></span><span class="stage-toggle" aria-hidden="true"></span></summary>
-            <div class="stage-content"><p>A browser topology editor, clear operation progress and authorized serial consoles, backed by authenticated management access.</p></div>
+            <div class="stage-content"><p>Studio already supports local design and validation. Connect it to an authenticated HTTPS management service, durable operation progress and authorized serial consoles only after their implementation and qualification. Session lifecycle is integrated; the HTTP adapter and transport are not released.</p></div>
           </details>
         </div>
       </section>
